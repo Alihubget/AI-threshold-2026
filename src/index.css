@@ -1,0 +1,69 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ground: #0a1113;
+  --color-raise: #111b1e;
+  --color-lift: #1a282c;
+  --color-line: #2b3c41;
+  --color-paper: #eeece4;
+  --color-soft: #b7c0bf;
+  --color-faint: #8b9999;
+  /* The only two hues with meaning: people and machines. */
+  --color-human: #ef6a4c;
+  --color-human-ink: #ff967c;
+  --color-machine: #2aa9bf;
+  --color-machine-ink: #93dbe7;
+  --font-display: 'Archivo Variable', 'Arial Narrow', sans-serif;
+  --font-body: 'Source Serif 4 Variable', Georgia, serif;
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+@layer base {
+  :root { color-scheme: dark; }
+  * { min-width: 0; }
+  html { scroll-behavior: auto; background: var(--color-ground); }
+  body { margin: 0; background: var(--color-ground); color: var(--color-paper); font-family: var(--font-body); font-size: 18px; line-height: 1.6; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, h4 { font-family: var(--font-display); text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button, input, select { font-family: var(--font-display); color: inherit; }
+  button { cursor: pointer; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--color-paper); outline-offset: 3px; border-radius: 4px; }
+  ::selection { background: var(--color-human); color: #0a1113; }
+}
+
+/* Type roles */
+.t-mega { font-family: var(--font-display); font-stretch: 118%; font-weight: 560; font-size: clamp(2.5rem, 7.2vw, 7rem); line-height: 0.96; letter-spacing: -0.03em; }
+.t-title { font-family: var(--font-display); font-stretch: 112%; font-weight: 540; font-size: clamp(2.1rem, 4.9vw, 4.5rem); line-height: 1.02; letter-spacing: -0.025em; }
+.t-head { font-family: var(--font-display); font-stretch: 106%; font-weight: 560; font-size: clamp(1.45rem, 2.3vw, 2.1rem); line-height: 1.14; letter-spacing: -0.015em; }
+.t-sub { font-family: var(--font-display); font-weight: 600; font-size: 1.06rem; line-height: 1.35; }
+.t-ui { font-family: var(--font-display); font-size: 0.9rem; line-height: 1.4; }
+.t-lead { font-size: clamp(1.15rem, 1.5vw, 1.4rem); line-height: 1.5; color: var(--color-soft); }
+.num { font-variant-numeric: tabular-nums; }
+
+.wrap { width: min(1360px, 100% - clamp(2.25rem, 7vw, 9rem)); margin-inline: auto; }
+.chapter { position: relative; padding-block: clamp(5.5rem, 13vh, 10rem); }
+
+.btn { font-family: var(--font-display); font-weight: 560; font-size: 0.95rem; min-height: 44px; padding: 0.55rem 1.15rem; border-radius: 999px; border: 1px solid var(--color-line); background: transparent; color: var(--color-paper); transition: background 0.25s, border-color 0.25s, color 0.25s; }
+.btn:hover { background: var(--color-lift); border-color: var(--color-faint); }
+.btn[aria-pressed='true'], .btn[aria-selected='true'], .btn.solid { background: var(--color-paper); color: var(--color-ground); border-color: var(--color-paper); }
+.btn:disabled { opacity: 0.4; cursor: default; }
+.btn.small { min-height: 36px; padding: 0.3rem 0.85rem; font-size: 0.86rem; }
+.link { text-decoration: underline; text-decoration-color: var(--color-machine); text-underline-offset: 0.22em; text-decoration-thickness: 1.5px; }
+.link:hover { text-decoration-color: var(--color-paper); }
+
+input[type='range'] { appearance: none; width: 100%; height: 44px; background: transparent; cursor: grab; margin: 0; }
+input[type='range']:active { cursor: grabbing; }
+input[type='range']::-webkit-slider-runnable-track { height: 2px; background: var(--color-faint); }
+input[type='range']::-moz-range-track { height: 2px; background: var(--color-faint); }
+input[type='range']::-webkit-slider-thumb { appearance: none; width: 24px; height: 24px; margin-top: -11px; border-radius: 50%; background: var(--color-paper); border: 0; }
+input[type='range']::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: var(--color-paper); border: 0; }
+
+.scroll-x { overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--color-line) transparent; }
+
+.reduced *, .reduced *::before, .reduced *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+
+@keyframes pulse-travel { to { stroke-dashoffset: -100; } }
+.travel { animation: pulse-travel 4s linear infinite; }
+.reduced .travel { animation: none; }
+.corridor { padding-inline: max(calc(clamp(2.25rem, 7vw, 9rem) / 2), calc((100% - 1360px) / 2)); }
