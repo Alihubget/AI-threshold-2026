@@ -1,37 +1,29 @@
-# Publishes the site to GitHub Pages. Runs only when started by hand:
-# Settings > Pages > Source: GitHub Actions, then Actions > Publish site > Run workflow.
-# The published site is normally public, even when the repository is private.
+# Rebuilds the site and replaces the gh-pages branch, which GitHub Pages serves.
+# Runs only when started by hand: Actions > Publish site > Run workflow.
 name: Publish site
 on:
   workflow_dispatch:
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 concurrency:
-  group: pages
+  group: publish-site
 jobs:
-  build:
+  publish:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      # Fails here, with a clear message, if Pages is not set to GitHub Actions.
-      - uses: actions/configure-pages@v6
       - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
       - run: npm ci
       - run: npm run build
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: dist
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
-    steps:
-      - id: deploy
-        uses: actions/deploy-pages@v5
+      - name: Replace the gh-pages branch
+        run: |
+          touch dist/.nojekyll
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f dist
+          tree=$(git write-tree --prefix=dist/)
+          commit=$(git commit-tree "$tree" -m "Built website from ${GITHUB_SHA}")
+          git push --force origin "$commit:refs/heads/gh-pages"

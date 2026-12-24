@@ -2,9 +2,11 @@
 
 An interactive exhibition in seven chapters about how AI changed in 2026, for academics, university leaders and technologists. It runs entirely in the browser. There is no server, API key or tracking.
 
+**[Open the exhibition](https://alihubget.github.io/AI-threshold-2026/)**. It runs in your browser, with nothing to install.
+
 ## Run it
 
-Requires Node 20.19 or later.
+You only need this to change the exhibition or run it offline. Select **Code > Download ZIP** and unzip it, or clone the repository. Then open a terminal in the folder. Requires Node 20.19 or later.
 
 ```bash
 npm install
@@ -81,12 +83,11 @@ The 3D code loads separately from the text. Without WebGL, the opening shows a s
 - About half the sources could only be read through search extracts. The References section marks each one.
 - The positions on the research map, the weights on the balance and the lengths in the workflow are the curators’ judgement or illustration. The page says so in each place.
 
-## Publish with GitHub Pages
+## Update the website
 
-1. In the repository, open **Settings > Pages** and set the source to **GitHub Actions**.
-2. Open **Actions > Publish site** and select **Run workflow**.
+GitHub Pages serves the built site from the `gh-pages` branch. After changing `main`, open **Actions > Publish site** and select **Run workflow**. It rebuilds the site and replaces that branch, so never edit `gh-pages` by hand.
 
-Nothing is published until you do this. Pages for a private repository needs a paid GitHub plan, and the resulting site is normally public.
+In a copy of this repository, run the workflow once, then set **Settings > Pages** to deploy from the `gh-pages` branch, folder `/ (root)`.
 
 ## Licence
 
